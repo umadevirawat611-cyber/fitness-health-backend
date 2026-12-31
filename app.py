@@ -12,12 +12,16 @@ from routes.progress import progress_bp
 
 
 # CREATE FLASK APPLICATION
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    instance_path="/tmp/fitness_health_backend"
+)
+
+# CREATE WRITABLE INSTANCE DIRECTORY
+os.makedirs(app.instance_path, exist_ok=True)
 
 
 # DATABASE CONFIGURATION
-os.makedirs(app.instance_path, exist_ok=True)
-
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///fitness.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -58,7 +62,8 @@ def home_page():
 @app.route('/health', methods=['GET'])
 def health():
     return jsonify({
-        "status": "OK"
+        "status": "OK",
+        "message": "Fitness Health Backend is running"
     }), 200
 
 
@@ -85,7 +90,7 @@ with app.app_context():
     db.create_all()
 
 
-# RUN APPLICATION
+# RUN APPLICATION LOCALLY
 if __name__ == '__main__':
     print("\nREGISTERED ROUTES:")
     print(app.url_map)
