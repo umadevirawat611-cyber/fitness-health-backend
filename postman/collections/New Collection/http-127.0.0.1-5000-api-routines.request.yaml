@@ -1,0 +1,33 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/routines
+description: ""
+url: http://127.0.0.1:5000/api/routines
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"routine_data\": {\r
+
+    \    \"name\": \"Morning Fitness Routine\",\r
+
+    \    \"activities\": [\r
+
+    \      \"Walking\",\r
+
+    \      \"Stretching\",\r
+
+    \      \"Light exercise\"\r
+
+    \    ],\r
+
+    \    \"duration\": \"30 minutes\"\r
+
+    \  }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0gkc}}"
+order: 5000
